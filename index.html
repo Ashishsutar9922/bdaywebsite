@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>For My Love ♡</title>
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Poppins:wght@300;400;600&display=swap");
+
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: Poppins, sans-serif; color: #681c39; background: #f9c5d2; }
+        .page {
+            display: none; min-height: 100vh; padding: 75px 18px 35px;
+            align-items: center; justify-content: center; text-align: center;
+            background: radial-gradient(circle at 15% 15%, #fff8f4, transparent 30%),
+                linear-gradient(135deg, #ffe3e8, #f6b6c7, #ffe8e5);
+            position: relative; overflow: hidden;
+        }
+        .page.active { display: flex; }
+        .page:before, .page:after { content: "🌹 ♡ 🌸"; position: absolute; font-size: 25px; opacity: 0.7; }
+        .page:before { top: 15px; left: 15px; }
+        .page:after { bottom: 15px; right: 15px; }
+        .top { position: fixed; z-index: 5; right: 15px; top: 15px; }
+        .top button { border: 0; background: transparent; color: #9c204b; cursor: pointer; }
+        .panel { width: min(850px, 100%); z-index: 1; }
+        h1, h2 { font-family: "Dancing Script", cursive; color: #a51f4c; margin: 0 0 12px; }
+        h1 { font-size: clamp(48px, 9vw, 78px); }
+        h2 { font-size: clamp(38px, 7vw, 58px); }
+        p { line-height: 1.8; }
+        .btn {
+            border: 0; border-radius: 28px; padding: 13px 25px;
+            background: linear-gradient(135deg, #e85d89, #b82b5b);
+            color: white; cursor: pointer; font: 500 15px Poppins;
+            margin: 8px; box-shadow: 0 7px 18px #a51f4c30;
+        }
+        .photos, .gifts { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin: 25px auto; }
+        .photo {
+            width: 210px; height: 230px; background: #fff; border: 9px solid white;
+            box-shadow: 0 8px 20px #81314b30; display: grid; place-content: center;
+            font-size: 55px; transform: rotate(-4deg);
+        }
+        .photo:nth-child(2) { transform: rotate(4deg); }
+        .photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 2px; }
+        input {
+            padding: 14px; border: 1px solid #e78ca7; border-radius: 18px;
+            background: #fff7f7; font: 18px Poppins; text-align: center; width: 220px;
+        }
+        .keypad { display: grid; grid-template-columns: repeat(3, 62px); gap: 9px; justify-content: center; margin: 18px; }
+        .keypad button { border: 0; border-radius: 14px; background: #f49ab4; color: #651c37; padding: 13px; font-size: 19px; }
+        .gift { width: 185px; padding: 18px; background: #fff5f6; border: 1px solid #f5a9bd; border-radius: 20px; }
+        .gift .emoji { font-size: 65px; }
+        .gift p { font-size: 13px; min-height: 48px; }
+        .flower { font-size: clamp(100px, 20vw, 170px); }
+        .bubble { display: inline-block; background: #fff6f6; border-radius: 24px; padding: 10px 15px; margin: 7px; font-size: 13px; }
+        .musicbox { background: #fff4f5; border-radius: 22px; padding: 20px; width: min(340px, 100%); margin: 18px auto; }
+        .record {
+            width: 175px; height: 175px; border-radius: 50%; margin: 12px auto;
+            background: repeating-radial-gradient(circle, #17151a 0 3px, #332630 4px 6px);
+            display: grid; place-items: center; animation: spin 8s linear infinite;
+        }
+        .record span { background: #f5a5bd; border-radius: 50%; padding: 18px; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .letter {
+            max-width: 590px; margin: 15px auto; background: #fff4dc; padding: 28px;
+            text-align: left; line-height: 2; font: italic 17px Georgia;
+            box-shadow: 0 10px 25px #81314b28;
+        }
+        .small { font-size: 12px; opacity: 0.8; }
+        @media (max-width: 500px) {
+            .photo { width: 145px; height: 170px; }
+            .gift { width: 145px; padding: 12px; }
+            .gift .emoji { font-size: 52px; }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="top">
+        <button onclick="show('music')">♫ Music</button> |
+        <button onclick="show('letter')">Love Letter ♥</button>
+    </nav>
+
+    <section class="page active" id="welcome">
+        <div class="panel">
+            <h1>Happy Birthday</h1>
+            <h2 id="heroName">My Love ♡</h2>
+            <p>You make my life brighter, happier and better...<br />May all your dreams come true! 💗</p>
+            <div class="photos">
+                <div class="photo"><img src="bdayphoto.jpg" alt="Our Photo" /></div>
+                <div class="photo"><img src="Tulip.jpg" alt="Our Memories" /></div>
+            </div>
+            <button class="btn" onclick="show('date')">Let's Begin →</button>
+        </div>
+    </section>
+
+    <section class="page" id="date">
+        <div class="panel">
+            <h2>Let's start our story ♡</h2>
+            <p>Enter the special date 💗</p>
+            <input id="dateInput" placeholder="DD/MM" maxlength="5" inputmode="numeric" />
+            <div class="keypad">
+                <button onclick="key('1')">1</button>
+                <button onclick="key('2')">2</button>
+                <button onclick="key('3')">3</button>
+                <button onclick="key('4')">4</button>
+                <button onclick="key('5')">5</button>
+                <button onclick="key('6')">6</button>
+                <button onclick="key('7')">7</button>
+                <button onclick="key('8')">8</button>
+                <button onclick="key('9')">9</button>
+                <button onclick="key('clear')">⌫</button>
+                <button onclick="key('0')">0</button>
+                <button onclick="checkDate()">✓</button>
+            </div>
+            <p id="dateMessage" class="small">Hint: enter her birthday (DD/MM).</p>
+        </div>
+    </section>
+
+    <section class="page" id="gifts">
+        <div class="panel">
+            <h2>You unlocked it ♡</h2>
+            <p>Your surprises are waiting for you 💗</p>
+            <div class="gifts">
+                <div class="gift">
+                    <div class="emoji">🎁</div>
+                    <button class="btn" onclick="openGift(1)">Open Gift 1</button>
+                    <p id="gift1">A little surprise for you.</p>
+                </div>
+                <div class="gift">
+                    <div class="emoji">🎀</div>
+                    <button class="btn" onclick="openGift(2)">Open Gift 2</button>
+                    <p id="gift2">A little reason to smile.</p>
+                </div>
+                <div class="gift">
+                    <div class="emoji">💝</div>
+                    <button class="btn" onclick="openGift(3)">Open Gift 3</button>
+                    <p id="gift3">One more hug, just for you.</p>
+                </div>
+            </div>
+            <button class="btn" onclick="show('flowers')">Keep going... ♡</button>
+        </div>
+    </section>
+
+    <section class="page" id="flowers">
+        <div class="panel">
+            <h2>My Tulip ♡</h2>
+            <div class="flower">💐</div>
+            <span class="bubble">You are my happiness ♡</span>
+            <span class="bubble">Stay happy always ♡</span><br />
+            <span class="bubble">I love you so much ♡</span>
+            <span class="bubble">You mean everything to me ♡</span><br />
+            <button class="btn" onclick="show('music')">Next →</button>
+        </div>
+    </section>
+
+    <section class="page" id="music">
+        <div class="panel">
+            <h2>A Playlist Made For You ♡</h2>
+            <div class="musicbox">
+                <div class="record"><span>♡</span></div>
+                <b>Our Special Song</b>
+                <p class="small">A song that reminds me of you</p>
+                <audio id="song" controls style="width: 100%">
+                    <source src="bdaysong.mpeg" type="audio/mpeg" />
+                </audio>
+            </div>
+            <button class="btn" onclick="show('letter')">Next →</button>
+        </div>
+    </section>
+
+    <section class="page" id="letter">
+        <div class="panel">
+            <h2>A Letter From My Heart ♡</h2>
+            <div class="letter">
+                <p>Dear <b id="letterName">My Love</b>,</p>
+                <p>On your special day, I just want you to know how much you mean to me. You are my happiness, my peace, and my favourite person.</p>
+                <p>Thank you for being you, for your smile, and for making my life more beautiful. May this birthday bring you endless happiness and all the dreams your heart wishes for.</p>
+                <p>Always keep smiling. You deserve the world! ♡</p>
+                <p>Always yours,<br /><b>Ashish ♡</b></p>
+            </div>
+            <button class="btn" onclick="show('welcome')">Replay our story ↻</button>
+        </div>
+    </section>
+
+    <script>
+        const HER_NAME = "Harshu ♡"; // tiche naav ithe tak
+        const BIRTHDAY_DATE = "26/12";
+
+        document.getElementById("heroName").textContent = HER_NAME + " ♡";
+        document.getElementById("letterName").textContent = HER_NAME;
+
+        function show(id) {
+            document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
+            document.getElementById(id).classList.add("active");
+            window.scrollTo(0, 0);
+            if (id === "music") document.getElementById("song").play().catch(() => {});
+        }
+
+        function key(v) {
+            let i = document.getElementById("dateInput");
+            if (v === "clear") i.value = i.value.slice(0, -1);
+            else if (i.value.length < 5) {
+                i.value += v;
+                if (i.value.length === 2) i.value += "/";
+            }
+        }
+
+        function checkDate() {
+            let v = document.getElementById("dateInput").value.trim();
+            if (v === BIRTHDAY_DATE) show("gifts");
+            else document.getElementById("dateMessage").textContent = "Try again, sweetheart 💗";
+        }
+
+        // Phone keyboard var "/" nasto, mhanun to aapoaap takla jato
+        document.getElementById("dateInput").addEventListener("input", (e) => {
+            const d = e.target.value.replace(/\D/g, "").slice(0, 4);
+            e.target.value = d.length > 2 ? d.slice(0, 2) + "/" + d.slice(2) : d;
+        });
+
+        function openGift(n) {
+            let m = {
+                1: "Your smile is my favourite view. Never stop smiling! 💗",
+                2: "If I could choose again, I would still choose you. 🎀",
+                3: "Sending you the biggest birthday hug! 🤗",
+            };
+            document.getElementById("gift" + n).textContent = m[n];
+        }
+    </script>
+</body>
+</html>
